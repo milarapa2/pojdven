@@ -13,8 +13,8 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600..800&family=Figtree:wght@400;500;600;700&display=swap">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet.markercluster/1.5.3/MarkerCluster.min.css">
-<link rel="stylesheet" href="styl.css?v=32">
-<link rel="preload" as="script" href="vyhledy.js?v=32"><link rel="preload" as="script" href="app.js?v=32">
+<link rel="stylesheet" href="styl.css?v=33">
+<link rel="preload" as="script" href="vyhledy.js?v=33"><link rel="preload" as="script" href="app.js?v=33">
 </head>
 <body>
 <main>
@@ -33,6 +33,7 @@
   <div class="uvit"><h1>Kde to dneska zapíchneme?</h1><span id="sp-h"></span></div>
   <div class="shrn" id="v-shrn" hidden><p></p><button class="btn txt" id="v-uprav"><i data-i="upravit"></i>Upravit</button></div>
   <div class="wrap" id="v-zadani">
+    <div id="v-mam" hidden></div>
     <form id="p-form" class="pole"><label class="t" for="p-txt">Napiš, co chceš</label><textarea id="p-txt" rows="3" maxlength="300" enterkeyhint="go" placeholder="Chci klidnou lavičku, kde si budu hodinu číst, a pak dobrý smažák"></textarea><div class="pole-d"><button type="button" class="kul" id="p-mic" aria-label="Říct to nahlas" hidden><i data-i="mikrofon"></i></button><button class="btn" id="p-ok">Naplánovat</button></div></form>
     <div class="pas prol" id="p-pr"><button type="button" class="chip">Klidná lavička na hodinu čtení a pak smažák</button><button type="button" class="chip">Zítra s dětmi za zvířaty, autem na půl dne</button><button type="button" class="chip">S teenagery někam, kde nás bude bavit skála nebo voda</button><button type="button" class="chip">Pěšky dvě hodiny a zmrzlina</button></div>
     <div class="kotva" id="kotva" hidden></div>
@@ -48,6 +49,7 @@
     <div><span class="t0">Přizpůsobit</span><div class="radek" id="omez"></div></div>
     <div class="pata"><button class="btn" id="sestav2">Sestavit výlet</button></div>
     </div>
+    <section class="wrap" id="tipy" aria-label="Tipy na vybraný den"></section>
   </div>
   <div id="p-rozbor"></div>
   <p id="v-stav" class="chyba" role="status"></p>
@@ -64,8 +66,6 @@
     <div class="pata"><a class="btn" id="mapy" target="_blank" rel="noopener"><i data-i="navigace"></i>Mapy.com</a><button type="button" class="btn sek" id="vyraz"><i data-i="mapa"></i>Vyrazit</button></div>
   </div>
 </div></section>
-
-<section class="view" id="v-akce"><div class="str"><h1>Kam vyrazit</h1><div class="wrap" id="tipy"></div><div id="akce-f" hidden></div></div></section>
 
 <section class="view" id="v-moje"><div class="str"><h1>Moje</h1><div id="moje" class="wrap"></div></div></section>
 
@@ -111,14 +111,13 @@
 <nav id="nav" aria-label="Hlavní">
   <button data-v="zazitky" class="on"><i data-i="mapa"></i>Mapa</button>
   <button data-v="vylet"><i data-i="vylet"></i>Výlet</button>
-  <button data-v="akce"><i data-i="den"></i>Dnes</button>
   <button data-v="moje"><i data-i="zalozka"></i>Moje</button>
 </nav>
 <div class="sheet" id="sheet" role="dialog" aria-modal="true"><div class="in" id="sheet-in" tabindex="-1"></div></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet.markercluster/1.5.3/leaflet.markercluster.min.js"></script>
 <script>
-fetch("adresa.json?" + Date.now()).then(r => r.json()).then(j => { window.API_URL = j.server; window.PREDEM = fetch(j.server + "/api/mista").catch(() => null); ["vyhledy.js","app.js"].forEach(f => { const s = document.createElement("script"); s.src = f + "?v=32"; s.async = false; document.body.append(s); }); })
+fetch("adresa.json?" + Date.now()).then(r => r.json()).then(j => { window.API_URL = j.server; window.PREDEM = fetch(j.server + "/api/mista").catch(() => null); ["vyhledy.js","app.js"].forEach(f => { const s = document.createElement("script"); s.src = f + "?v=33"; s.async = false; document.body.append(s); }); })
   .catch(() => { document.getElementById("pocet").textContent = "Nejde se připojit, zkus to za chvíli."; });
 if ("serviceWorker" in navigator) addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(() => 0));
 </script>

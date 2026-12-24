@@ -22,7 +22,7 @@ a{color:var(--les)}p{margin:0}
 .lead,.pozn{color:var(--ink2)}.lead{margin-top:6px}.pozn{font-size:14px;line-height:1.45}
 
 /* spodní lišta */
-nav{position:fixed;left:0;right:0;bottom:0;height:calc(var(--tab) + var(--sb));padding:0 6px var(--sb);background:var(--karta);border-top:1px solid var(--linka);display:grid;grid-template-columns:repeat(4,1fr);z-index:1100}
+nav{position:fixed;left:0;right:0;bottom:0;height:calc(var(--tab) + var(--sb));padding:0 6px var(--sb);background:var(--karta);border-top:1px solid var(--linka);display:grid;grid-template-columns:repeat(3,1fr);z-index:1100}
 nav button{border:0;background:none;color:var(--ink2);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:12px;font-weight:600;padding:0}
 nav .ui{width:52px;height:26px;padding:3px 0;border-radius:13px}
 nav .on{color:var(--les)}nav .on .ui{background:var(--les2)}
@@ -140,11 +140,11 @@ textarea{min-height:92px;resize:vertical}
 .kdy{margin:0;font-weight:600;font-size:14.5px;color:var(--les);font-variant-numeric:tabular-nums}
 .pin{width:30px;height:30px;border-radius:50%;background:var(--les);color:#fff;border:2.5px solid #fff;display:grid;place-items:center;font:700 14px var(--nad);box-shadow:0 1px 5px #15231c80}
 .prazdne{color:var(--ink2);font-size:15px}
-.pata.sloup{flex-direction:column;gap:8px}.pata.sloup .btn{flex:none}.odkud2{display:flex;gap:8px}.odkud2 select{flex:1;min-width:0;width:0;text-overflow:ellipsis}.odkud2 .chip{border-radius:var(--r1);min-height:50px}
+.pata.sloup{flex-direction:column;gap:8px}.pata.sloup .btn{flex:none}
 .wrap>.pata{margin:0 -16px;padding-bottom:12px}
 
-/* dnes */
-.pocas{display:flex;align-items:center;gap:16px;background:var(--les);color:#fff;border-radius:var(--r2);padding:16px 18px}.pocas .ui{width:34px;height:34px;stroke-width:1.6}.pocas b{font:800 30px/1 var(--nad)}.pocas p{font-size:14.5px;line-height:1.4;color:#d9e8df;margin-left:auto;text-align:right}
+/* tipy na vybraný den */
+#tipy{scroll-margin-top:calc(var(--st) + 14px);margin-top:10px}.tip-h p{display:flex;align-items:center;gap:8px;margin:8px 0 0;font-size:14.5px;line-height:1.4;color:var(--ink2)}.tip-h p>.ui{width:24px;height:24px;color:var(--les);flex:none}.tip-h p>b{font:800 22px/1 var(--nad);color:var(--ink)}.tip-h span{margin-left:4px}
 .fk{width:100%;border:0;padding:0;text-align:left;background:var(--karta);border-radius:var(--r2);overflow:hidden;display:block;box-shadow:var(--st1)}.fk .o{border-radius:0;aspect-ratio:16/9;width:100%}.fk .o.prz{aspect-ratio:auto;height:104px}.fk .o.prz .ui{width:52px;height:52px}
 .fk .t{padding:14px 16px 16px;display:flex;flex-direction:column;gap:7px}.fk h3{font-size:20px}.fk .kat{margin:0}.karty2{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:16px}
 
@@ -176,7 +176,7 @@ textarea{min-height:92px;resize:vertical}
 .leaflet-popup-content-wrapper{border-radius:var(--r2)}.leaflet-popup-content{font-size:15px;line-height:1.45}
 #mapa .leaflet-top.leaflet-right{top:calc(var(--st) + 96px)}#mapa .leaflet-right .leaflet-control{margin-right:12px}#mapa .leaflet-bottom{bottom:0;right:0}
 @media(max-width:370px){#nahoda span{display:none}.pata .btn{padding:0 14px}.btn{padding:0 16px}}
-@media(min-width:960px){nav{grid-template-columns:repeat(4,130px);justify-content:center}.fk{display:grid;grid-template-columns:230px 1fr;align-items:stretch}.fk .o,.fk .o.prz{height:100%;min-height:170px;aspect-ratio:auto}.fk .t{justify-content:center}
+@media(min-width:960px){nav{grid-template-columns:repeat(3,130px);justify-content:center}.fk{display:grid;grid-template-columns:230px 1fr;align-items:stretch}.fk .o,.fk .o.prz{height:100%;min-height:170px;aspect-ratio:auto}.fk .t{justify-content:center}
   .kolej{left:412px;right:0}.kolej .karty{display:none}.seznam{display:block!important;right:auto;width:400px;border-right:1px solid var(--linka)}#mapa{left:400px}.nad{right:auto;width:400px;background:var(--papir)}.seznam:not([hidden])~.kolej{display:block}#prepni{display:none}
   #mapa .leaflet-top.leaflet-right{top:0}#mapa .leaflet-bottom{bottom:0;right:66px}.duel img{height:260px}}
 @media(prefers-reduced-motion:no-preference){.in{animation:vyjed .24s cubic-bezier(.2,.8,.2,1)}@keyframes vyjed{from{transform:translateY(60px)}}}
@@ -233,7 +233,7 @@ textarea{min-height:92px;resize:vertical}
 .mini.blb-u{margin-top:8px;color:#8f1d5a;text-align:left;align-items:flex-start;line-height:1.3}.mini.blb-u .ui{flex:none}
 .blb-d{display:grid;grid-template-columns:44px 1fr;gap:12px;align-items:center;width:100%;border:0;background:#fbe4f0;border-radius:var(--r2);padding:12px 14px;text-align:left;min-height:64px}.blb-d .ui{width:30px;height:30px;color:#c2347f;justify-self:center}.blb-d small{display:block;color:#8f1d5a;font-size:13px;font-weight:600}.blb-d b{font-size:16px;line-height:1.25}
 .varuj.nove{background:#f1e8f6;color:#4b2560}
-.kdo4{display:grid;grid-template-columns:repeat(4,auto);gap:6px}.kdo4 .chip{padding:0 6px;font-size:14px}
+
 /* v29: jídlo podle jídel */
 .por{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--les);color:#fff;font:700 14px var(--nad);flex:none}.por.vel{width:40px;height:40px;font-size:19px}
 .zna.oc{color:#6b4a00}.zna.oc .ui{color:#a87500}
