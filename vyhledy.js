@@ -5,8 +5,10 @@ async function novaAdresa(){ if (!window.API_URL || Date.now() - apiT < 5000) re
   try { const j = await (await fetch((window.ADRESA_URL || "adresa.json") + "?" + Date.now(), {cache:"no-store"})).json(); if (/^https:\/\/[a-z0-9.-]+$/.test(j.server) && j.server !== API){ API = j.server; if (window.NATIV) NATIV.adresa(API); return true; } } catch (e) {} return false; }
 /* aplikace v telefonu (window.NATIV, ~/projects/pojdven-app) drží místa a jídla ve svých souborech, web je má v servis workeru */
 const api = (p, o) => window.NATIV && !o && /^\/api\/(mista|vyhledy|jidlo)$/.test(p) ? NATIV.data(p, () => apiS(p)) : apiS(p, o);
-async function apiS(p, o){ let r; try { r = await fetch(API + p, o); } catch (e) { if (navigator.onLine && await novaAdresa()) return fetch(API + p, o); throw e; }
-  if (r.status > 501 && r.status !== 503 && await novaAdresa()) return fetch(API + p, o); return r; }
+/* bez spojení hlásí každý prohlížeč něco jiného (Safari „Load failed“, Firefox „NetworkError…“), zbytek appky zná jen „Failed to fetch“ */
+const sit = (u, o) => fetch(u, o).catch(e => { throw e.name === "TypeError" ? new TypeError("Failed to fetch") : e; });
+async function apiS(p, o){ let r; try { r = await sit(API + p, o); } catch (e) { if (navigator.onLine && await novaAdresa()) return sit(API + p, o); throw e; }
+  if (r.status > 501 && r.status !== 503 && await novaAdresa()) return sit(API + p, o); return r; }
 const fo = p => window.NATIV ? NATIV.sklad.foto(p) : API + p;
 /* starší část: výhledy, přidávání, porovnávání, žebříček */
 const $ = s => document.querySelector(s);
