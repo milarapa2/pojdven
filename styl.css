@@ -241,3 +241,4 @@ textarea{min-height:92px;resize:vertical}
 #pocet .mini{min-height:28px;padding:4px;vertical-align:middle;margin:-6px -4px -6px 0}
 .rad .m+.m{margin-top:-2px}
 .m i{font-style:normal}.karta .m .dal{min-width:0}.karta .m .dal i{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.info b small{display:block;font-size:14px;font-weight:400;color:var(--ink2)}.info b a{font-size:14.5px;font-weight:600}
