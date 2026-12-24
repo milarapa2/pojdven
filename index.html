@@ -13,8 +13,8 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600..800&family=Figtree:wght@400;500;600;700&display=swap">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet.markercluster/1.5.3/MarkerCluster.min.css">
-<link rel="stylesheet" href="styl.css?v=24">
-<link rel="preload" as="script" href="vyhledy.js?v=24"><link rel="preload" as="script" href="app.js?v=24">
+<link rel="stylesheet" href="styl.css?v=25">
+<link rel="preload" as="script" href="vyhledy.js?v=25"><link rel="preload" as="script" href="app.js?v=25">
 </head>
 <body>
 <main>
@@ -51,13 +51,15 @@
   <div id="p-rozbor"></div>
   <p id="v-stav" class="chyba" role="status"></p>
   <div id="vysledek" class="wrap" hidden>
-    <div class="fakta" id="souhrn"></div><div id="v-mapa2"></div>
+    <div class="fakta" id="souhrn"></div><p class="pozn" id="v-poc" style="margin:-8px 2px"></p>
+    <div id="v-m2"><div id="v-mapa2"></div><div class="m2-b"><button type="button" class="kul" id="m2-cela" aria-label="Zvětšit mapu"><i data-i="zvetsi"></i></button><button type="button" class="kul" id="m2-ja" aria-label="Kde jsem"><i data-i="ja"></i></button></div><div class="m2-k" id="m2-k" hidden></div></div>
+    <div class="off" id="off"></div>
     <div class="dve"><button class="btn sek" id="uloz-v"><i data-i="zalozka"></i>Uložit</button><button class="btn sek" id="posli-v"><i data-i="poslat"></i>Poslat</button></div>
     <div class="odj"><label class="t" for="odjezd">Odjezd</label><input type="time" id="odjezd" step="300"></div>
     <ol class="zast" id="zast"></ol>
     <button class="btn sek" id="jiny"><i data-i="znovu"></i>Jiný návrh</button>
     <p class="pozn">Časy jsou odhad. Místa v okolí jsou z OpenStreetMap, otevírací dobu si před cestou ověř. Data © přispěvatelé OpenStreetMap, část textů Wikipedie (CC BY-SA).</p>
-    <div class="pata"><a class="btn" id="mapy" target="_blank" rel="noopener"><i data-i="navigace"></i>Otevřít trasu v Mapy.com</a></div>
+    <div class="pata"><a class="btn" id="mapy" target="_blank" rel="noopener"><i data-i="navigace"></i>Mapy.com</a><button type="button" class="btn sek" id="vyraz"><i data-i="mapa"></i>Vyrazit</button></div>
   </div>
 </div></section>
 
@@ -114,7 +116,7 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet.markercluster/1.5.3/leaflet.markercluster.min.js"></script>
 <script>
-fetch("adresa.json?" + Date.now()).then(r => r.json()).then(j => { window.API_URL = j.server; window.PREDEM = fetch(j.server + "/api/mista").catch(() => null); ["vyhledy.js","app.js"].forEach(f => { const s = document.createElement("script"); s.src = f + "?v=24"; s.async = false; document.body.append(s); }); })
+fetch("adresa.json?" + Date.now()).then(r => r.json()).then(j => { window.API_URL = j.server; window.PREDEM = fetch(j.server + "/api/mista").catch(() => null); ["vyhledy.js","app.js"].forEach(f => { const s = document.createElement("script"); s.src = f + "?v=25"; s.async = false; document.body.append(s); }); })
   .catch(() => { document.getElementById("pocet").textContent = "Nejde se připojit, zkus to za chvíli."; });
 if ("serviceWorker" in navigator) addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(() => 0));
 </script>
