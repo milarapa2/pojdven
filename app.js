@@ -15,6 +15,7 @@ const IK = {
  "pivovar": "<path d=\"M17 11h1a3 3 0 0 1 0 6h-1\"/><path d=\"M9 12v6\"/><path d=\"M13 12v6\"/><path d=\"M14 7.5c-1 0-1.44.5-3 .5s-2-.5-3-.5-1.72.5-2.5.5a2.5 2.5 0 0 1 0-5c.78 0 1.57.5 2.5.5S9.44 2 11 2s2 1.5 3 1.5 1.72-.5 2.5-.5a2.5 2.5 0 0 1 0 5c-.78 0-1.5-.5-2.5-.5\"/><path d=\"M5 8v12a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V8\"/>"
 };
 const UI = {
+ "keska": "<path d=\"M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z\"/><path d=\"m3.3 7 8.7 5 8.7-5\"/><path d=\"M12 22V12\"/>",
  "zvetsi": "<path d=\"M15 3h6v6\"/><path d=\"m21 3-7 7\"/><path d=\"m3 21 7-7\"/><path d=\"M9 21H3v-6\"/>",
  "bezdat": "<path d=\"M12 20h.01\"/><path d=\"M8.5 16.429a5 5 0 0 1 7 0\"/><path d=\"M5 12.859a10 10 0 0 1 5.17-2.69\"/><path d=\"M19 12.859a10 10 0 0 0-2.007-1.523\"/><path d=\"M2 8.82a15 15 0 0 1 4.177-2.643\"/><path d=\"M22 8.82a15 15 0 0 0-11.288-3.764\"/><path d=\"m2 2 20 20\"/>",
  "mikrofon": "<path d=\"M12 19v3\"/><path d=\"M19 10v2a7 7 0 0 1-14 0v-2\"/><rect x=\"9\" y=\"2\" width=\"6\" height=\"13\" rx=\"3\"/>",
@@ -423,7 +424,7 @@ function misto(id){
     ${b.popis ? `<div><p class="popis">${esc(b.popis)}</p>${zdrojH(b)}</div>` : ""}
     ${s === "byl" ? `<div><label class="t" for="b-pozn">Naše poznámka</label><textarea id="b-pozn" maxlength="500" placeholder="Co se líbilo, co příště vzít s sebou…">${esc(MOJE.byli[id].p || "")}</textarea><p class="pozn">${RK ? "Uvidí ji každý s vaším rodinným kódem." : "Uloží se jen v tomhle telefonu."}</p></div>` : ""}
     ${A.length ? `<ul class="info">${A.map(([i, a, c]) => `<li>${ui(i)}<div><span>${a}</span><b>${c}</b></div></li>`).join("")}</ul>` : ""}
-    ${N.length ? `<div><span class="t0">Nejblíž odtud</span><ul class="info">${N.join("")}</ul></div>` : ""}
+    <div><span class="t0">Nejblíž odtud</span><ul class="info">${N.join("")}<li class="kl"><a target="_blank" rel="noopener" href="https://www.geocaching.com/play/map?lat=${b.lat.toFixed(5)}&lng=${b.lon.toFixed(5)}&zoom=15">${ui("keska")}<div><b>Kešky poblíž</b><span>na geocaching.com v prohlížeči, stačí účet zdarma</span></div><em>${ui("okno")}</em></a></li></ul></div>
     <div><span class="t0">Počasí tady</span><div class="dny" id="d-poc" tabindex="0" role="group" aria-label="Počasí po dnech"><span class="pozn">Načítám…</span></div><p class="pozn" id="d-pocz" style="margin-top:6px"></p></div>
     ${b.vlastni ? `<div class="radek"><button class="btn txt" id="b-upr">${ui("upravit")}Upravit</button><button class="btn txt nebez" id="b-smaz">${ui("smaz")}Smazat</button></div>` : ""}${hl !== "kolem" ? `<button class="btn sek" id="b-kolem">${ui("vylet")}Postavit nový výlet kolem</button>` : ""}
     ${!s && !b.vlastni && !b.cizi && !NEZ.has(id) ? `<button class="btn txt" id="b-nez" style="align-self:center">${ui("nebyli")}Nezajímá nás</button>` : ""}
