@@ -213,3 +213,4 @@ textarea{min-height:92px;resize:vertical}
 .uvod{text-align:left}.uv-j .sp{width:132px;height:144px;margin:-8px auto -4px}.uvod h2{text-align:center}
 @media(prefers-reduced-motion:reduce){.sp *{animation:none!important}}
 .tel.uvod h2{padding:0;margin:0 auto;max-width:310px}
+.zdroj{font-size:14px;color:var(--ink2);margin-top:6px}.akce details .zdroj,.zast .zdroj{font-size:13.5px}
