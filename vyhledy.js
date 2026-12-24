@@ -1,4 +1,10 @@
-const API = window.API_URL || "";
+let API = window.API_URL || "";
+/* server může za běhu změnit adresu: při výpadku se appka zeptá na novou a zkusí to ještě jednou */
+let apiT = 0;
+async function novaAdresa(){ if (!window.API_URL || Date.now() - apiT < 5000) return false; apiT = Date.now();
+  try { const j = await (await fetch("adresa.json?" + Date.now(), {cache:"no-store"})).json(); if (/^https:\/\/[a-z0-9.-]+$/.test(j.server) && j.server !== API){ API = j.server; return true; } } catch (e) {} return false; }
+async function api(p, o){ let r; try { r = await fetch(API + p, o); } catch (e) { if (navigator.onLine && await novaAdresa()) return fetch(API + p, o); throw e; }
+  if (r.status > 501 && r.status !== 503 && await novaAdresa()) return fetch(API + p, o); return r; }
 /* starší část: výhledy, přidávání, porovnávání, žebříček */
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -12,10 +18,8 @@ function podklady(){
   return {osm, orto};
 }
 const CB = [48.9745, 14.4743];
-const p2 = podklady();
-mini = L.map("minimapa", {layers: [p2.osm]}).setView(CB, 12);
-L.control.layers({"Mapa": p2.osm, "Letecká": p2.orto}).addTo(mini);
-mini.on("click", e => nastavBod(e.latlng.lat, e.latlng.lng, "z mapy"));
+function miniMapa(){ if (mini) return mini.invalidateSize(); const p2 = podklady(); mini = L.map("minimapa", {layers: [p2.osm]}).setView(CB, 12);
+  L.control.layers({"Mapa": p2.osm, "Letecká": p2.orto}).addTo(mini); mini.on("click", e => nastavBod(e.latlng.lat, e.latlng.lng, "z mapy")); }
 
 /* --- detail --- */
 function detail(id){
@@ -44,20 +48,20 @@ function detail(id){
 async function smaz(id){
   const k = ($("#admin-kod") || {}).value || "";
   if (!k){ $("#navrh-stav").textContent = "Zadej správcovský kód."; return; }
-  const r = await fetch(API + "/api/smazat", {method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify({id, kod: k})});
+  const r = await api("/api/smazat", {method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify({id, kod: k})});
   const j = await r.json();
   if (r.ok){ zavri(); await nacti(); } else $("#navrh-stav").textContent = j.chyba || "Nepodařilo se.";
 }
 async function pridejNavrh(id){
   const t = $("#novy-navrh").value.trim(); if (!t) return;
-  try { const r = await fetch(API + "/api/navrh", {method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify({vyhled: id, text: t})});
+  try { const r = await api("/api/navrh", {method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify({vyhled: id, text: t})});
     const j = await r.json(); if (!r.ok) throw new Error(j.chyba || "Nepodařilo se."); await nacti(); detail(id); } catch (e) { $("#navrh-stav").textContent = e.message === "Failed to fetch" ? "Bez signálu to neodejde, zkus to později." : e.message; }
 }
 
 /* --- přidání --- */
 let hodnoceni = 0, kazi = new Set(), lat = null, lon = null;
 function nastavBod(a, b, zdroj){
-  lat = a; lon = b;
+  lat = a; lon = b; miniMapa();
   if (minibod) minibod.setLatLng([a, b]); else minibod = L.marker([a, b]).addTo(mini);
   mini.setView([a, b], Math.max(mini.getZoom(), 15));
   $("#poloha-t").textContent = `Poloha ${zdroj}: ${a.toFixed(5)}, ${b.toFixed(5)}. Doladíš klepnutím do mapy.`;
@@ -86,7 +90,7 @@ $("#form").onsubmit = async e => {
   fd.append("kod", $("#kod").value); if (lat != null){ fd.append("lat", lat); fd.append("lon", lon); }
   $("#odeslat").disabled = true; st.textContent = "Nahrávám a zmenšuji fotku…";
   try{
-    const r = await fetch(API + "/api/vyhled", {method: "POST", body: fd}); const j = await r.json();
+    const r = await api("/api/vyhled", {method: "POST", body: fd}); const j = await r.json();
     if (!r.ok) throw new Error(j.chyba || "Nepodařilo se uložit.");
     ls.set("mk-kod", $("#kod").value);
     st.innerHTML = `<span class="ok">Uloženo.</span>${j.gps_z_fotky && lat == null ? " Polohu jsem vzal z fotky." : ""}`;
@@ -101,14 +105,14 @@ $("#form").onsubmit = async e => {
 
 /* --- porovnání --- */
 async function dvojice(){
-  const d = $("#duel"); let j; try { const r = await fetch(API + "/api/dvojice"); if (!r.ok) throw 0; j = await r.json(); } catch (e) { d.innerHTML = `<div class="prazdne">Výhledy se nepodařilo načíst. Zkus to klepnutím na Nevím, další dvojice.</div>`; return; }
+  const d = $("#duel"); let j; try { const r = await api("/api/dvojice"); if (!r.ok) throw 0; j = await r.json(); } catch (e) { d.innerHTML = `<div class="prazdne">Výhledy se nepodařilo načíst. Zkus to klepnutím na Nevím, další dvojice.</div>`; return; }
   if (j.dvojice.length < 2){ d.innerHTML = `<div class="prazdne">K porovnávání jsou potřeba aspoň dva výhledy.</div>`; return; }
   d.innerHTML = j.dvojice.map((v, i) => `<button data-v="${v.id}" data-l="${j.dvojice[1 - i].id}">
     <img src="${API}/foto/${v.foto}" alt=""><span class="cap">${esc(v.nazev)}${v.obdobi ? " · " + v.obdobi : ""}</span></button>`).join("");
 }
 $("#duel").onclick = async e => { const b = e.target.closest("button"); if (!b) return;
   b.style.outline = "4px solid var(--louka)";
-  try { const r = await fetch(API + "/api/hlas", {method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify({vitez: b.dataset.v, porazeny: b.dataset.l})}); if (!r.ok) throw 0; } catch (x) { b.style.outline = ""; return hlas("Hlas se neodeslal, zkus to znovu."); }
+  try { const r = await api("/api/hlas", {method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify({vitez: b.dataset.v, porazeny: b.dataset.l})}); if (!r.ok) throw 0; } catch (x) { b.style.outline = ""; return hlas("Hlas se neodeslal, zkus to znovu."); }
   nacti().catch(() => 0); setTimeout(dvojice, 250); };
 $("#preskoc").onclick = dvojice;
 
@@ -127,7 +131,7 @@ $("#obdobi").onclick = e => { const b = e.target.closest(".chip"); if (b){ filtr
 
 /* --- data --- */
 async function nacti(){
-  DATA = await (await fetch(API + "/api/vyhledy")).json();
+  DATA = await (await api("/api/vyhledy")).json();
   if (!$("#kazi").children.length) $("#kazi").innerHTML = DATA.kazi.map(k => `<button type="button" class="chip" data-k="${esc(k)}">${esc(k)}</button>`).join("");
   $("#kod-box").hidden = !DATA.kod;
 }

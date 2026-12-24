@@ -6,12 +6,15 @@
 <meta name="theme-color" content="#f4f6f2">
 <meta name="robots" content="noindex">
 <title>Pojď ven</title>
-<link rel="manifest" href="manifest.json"><link rel="icon" href="ikona.svg">
+<meta name="description" content="Kousek za roh, na půl dne, za jídlem. Mapa netradičních zážitků a výlet podle jedné věty.">
+<meta property="og:title" content="Kde to dneska zapíchneme?"><meta property="og:description" content="Mapa netradičních zážitků. Napiš, na co máš chuť, a výlet je hotový."><meta property="og:type" content="website"><meta property="og:locale" content="cs_CZ"><meta property="og:url" content="https://milarapa2.github.io/pojdven/"><meta property="og:image" content="https://milarapa2.github.io/pojdven/nahled.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<link rel="manifest" href="manifest.json"><link rel="icon" href="ikona.svg"><link rel="apple-touch-icon" href="ikona-180.png"><meta name="apple-mobile-web-app-title" content="Pojď ven">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600..800&family=Figtree:wght@400;500;600;700&display=swap">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet.markercluster/1.5.3/MarkerCluster.min.css">
-<link rel="stylesheet" href="styl.css?v=22">
+<link rel="stylesheet" href="styl.css?v=23">
+<link rel="preload" as="script" href="vyhledy.js?v=23"><link rel="preload" as="script" href="app.js?v=23">
 </head>
 <body>
 <main>
@@ -27,13 +30,14 @@
 </section>
 
 <section class="view" id="v-vylet" aria-label="Výlet"><div class="str">
-  <h1>Kam vyrazíme?</h1>
+  <div class="uvit"><h1>Kde to dneska zapíchneme?</h1><span id="sp-h"></span></div>
   <div class="shrn" id="v-shrn" hidden><p></p><button class="btn txt" id="v-uprav"><i data-i="upravit"></i>Upravit</button></div>
   <div class="wrap" id="v-zadani">
     <form id="p-form" class="pole"><label class="t" for="p-txt">Napiš, co chceš</label><textarea id="p-txt" rows="3" maxlength="300" enterkeyhint="go" placeholder="Chci klidnou lavičku, kde si budu hodinu číst, a pak dobrý smažák"></textarea><div class="pole-d"><button type="button" class="kul" id="p-mic" aria-label="Říct to nahlas" hidden><i data-i="mikrofon"></i></button><button class="btn" id="p-ok">Naplánovat</button></div></form>
     <div class="pas prol" id="p-pr"><button type="button" class="chip">Klidná lavička na hodinu čtení a pak smažák</button><button type="button" class="chip">Zítra s dětmi za zvířaty, autem na půl dne</button><button type="button" class="chip">Pěšky dvě hodiny a zmrzlina</button></div>
-    <h2 class="oddel">Nebo si to nastav</h2>
     <div class="kotva" id="kotva" hidden></div>
+    <div class="pole" id="rychle"><h2 class="t" id="rychle-h">Nebo vyberu za tebe</h2><p id="nast-t"></p><button class="btn sek" id="sestav">Sestavit výlet</button><button class="btn txt" id="nast-b" aria-expanded="false" aria-controls="nast"><i data-i="upravit"></i>Změnit nastavení</button></div>
+    <div class="wrap" id="nast" hidden>
     <div><label class="t" for="odkud">Odkud vyrážíte</label><select id="odkud"></select><p class="pozn" id="odkud-t"></p></div>
     <div class="seg" id="jak" role="group" aria-label="Autem nebo pěšky"></div>
     <div><span class="t0">Kdy</span><div class="dny" id="dny"></div><p class="pozn" id="dny-t" style="margin-top:10px"></p><p class="pozn" id="dny-z"></p></div>
@@ -41,7 +45,8 @@
     <div><label class="t" for="chut">Na co máte chuť na závěr</label><select id="chut"><option value="">Bez jídla na závěr</option></select><p class="pozn" id="chut-t" style="margin-top:8px"></p></div>
     <div><span class="t0">Co vás láká, nejvýš tři</span><div class="temata" id="temata"></div></div>
     <div><span class="t0">Přizpůsobit</span><div class="radek" id="omez"></div></div>
-    <div class="pata"><button class="btn" id="sestav">Sestavit výlet</button></div>
+    <div class="pata"><button class="btn" id="sestav2">Sestavit výlet</button></div>
+    </div>
   </div>
   <div id="p-rozbor"></div>
   <p id="v-stav" class="chyba" role="status"></p>
@@ -109,7 +114,7 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet.markercluster/1.5.3/leaflet.markercluster.min.js"></script>
 <script>
-fetch("adresa.json?" + Date.now()).then(r => r.json()).then(j => { window.API_URL = j.server; ["vyhledy.js","app.js"].forEach(f => { const s = document.createElement("script"); s.src = f + "?v=22"; s.async = false; document.body.append(s); }); })
+fetch("adresa.json?" + Date.now()).then(r => r.json()).then(j => { window.API_URL = j.server; window.PREDEM = fetch(j.server + "/api/mista").catch(() => null); ["vyhledy.js","app.js"].forEach(f => { const s = document.createElement("script"); s.src = f + "?v=23"; s.async = false; document.body.append(s); }); })
   .catch(() => { document.getElementById("pocet").textContent = "Nejde se připojit, zkus to za chvíli."; });
 if ("serviceWorker" in navigator) addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(() => 0));
 </script>

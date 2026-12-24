@@ -201,3 +201,15 @@ textarea{min-height:92px;resize:vertical}
 @media(min-width:960px){#tady{top:64px}.seznam:not([hidden])~#tady{display:grid}}
 #sbal{border:0;background:none;border-left:1px solid var(--linka);height:28px;width:40px;display:grid;place-items:center;color:var(--les);position:relative;padding:0}#sbal .ui{transform:rotate(-90deg);transition:transform .15s}#sbal.dolu .ui{transform:rotate(90deg)}
 @media(min-width:960px){#sbal{display:none}}@media(max-width:400px){#nahoda{padding:0 10px}}
+
+.fk.bez{display:grid;grid-template-columns:92px 1fr;align-items:stretch}.fk.bez .o.prz{height:100%;min-height:92px;width:92px}.fk.bez .o.prz .ui{width:38px;height:38px}
+#rychle{display:flex;flex-direction:column;gap:12px}#rychle .t{margin:0;font:700 17px/1.25 var(--nad)}#rychle #nast-t{line-height:1.45}#rychle .btn.txt{align-self:center;min-height:44px}
+
+/* ježek Špendlík */
+.sp{display:block;overflow:visible}.uvit{display:flex;align-items:center;gap:8px;margin-bottom:18px}.uvit h1{flex:1;margin:0}#sp-h .sp{width:88px;height:96px;margin:-6px 0 -8px}
+.hleda{display:flex;align-items:center;gap:14px;color:var(--ink);font-weight:600}.hleda .sp{width:112px;height:86px}
+.sp.jde .na,.sp.jde .nb{animation:noha .34s ease-in-out infinite alternate}.sp.jde .nb{animation-direction:alternate-reverse}@keyframes noha{from{transform:rotate(-24deg)}to{transform:rotate(24deg)}}
+.karta.nic{cursor:default}.karta.nic .sp{width:64px;height:68px;flex:none}.nic2{display:flex;align-items:center;gap:16px}.nic2 .sp{width:84px;height:92px;flex:none}
+.uvod{text-align:left}.uv-j .sp{width:132px;height:144px;margin:-8px auto -4px}.uvod h2{text-align:center}
+@media(prefers-reduced-motion:reduce){.sp *{animation:none!important}}
+.tel.uvod h2{padding:0;margin:0 auto;max-width:310px}
