@@ -13,8 +13,8 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600..800&family=Figtree:wght@400;500;600;700&display=swap">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet.markercluster/1.5.3/MarkerCluster.min.css">
-<link rel="stylesheet" href="styl.css?v=30">
-<link rel="preload" as="script" href="vyhledy.js?v=30"><link rel="preload" as="script" href="app.js?v=30">
+<link rel="stylesheet" href="styl.css?v=31">
+<link rel="preload" as="script" href="vyhledy.js?v=31"><link rel="preload" as="script" href="app.js?v=31">
 </head>
 <body>
 <main>
@@ -57,6 +57,7 @@
     <div class="off" id="off"></div>
     <div class="dve"><button class="btn sek" id="uloz-v"><i data-i="zalozka"></i>Uložit</button><button class="btn sek" id="posli-v"><i data-i="poslat"></i>Poslat</button></div>
     <div class="odj"><label class="t" for="odjezd">Odjezd</label><input type="time" id="odjezd" step="300"></div>
+    <div id="prip" hidden></div>
     <ol class="zast" id="zast"></ol>
     <button class="btn sek" id="jiny"><i data-i="znovu"></i>Jiný návrh</button>
     <p class="pozn">Časy jsou odhad. Místa v okolí jsou z OpenStreetMap, otevírací dobu si před cestou ověř. Data © přispěvatelé OpenStreetMap, část textů Wikipedie (CC BY-SA).</p>
@@ -117,7 +118,7 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet.markercluster/1.5.3/leaflet.markercluster.min.js"></script>
 <script>
-fetch("adresa.json?" + Date.now()).then(r => r.json()).then(j => { window.API_URL = j.server; window.PREDEM = fetch(j.server + "/api/mista").catch(() => null); ["vyhledy.js","app.js"].forEach(f => { const s = document.createElement("script"); s.src = f + "?v=30"; s.async = false; document.body.append(s); }); })
+fetch("adresa.json?" + Date.now()).then(r => r.json()).then(j => { window.API_URL = j.server; window.PREDEM = fetch(j.server + "/api/mista").catch(() => null); ["vyhledy.js","app.js"].forEach(f => { const s = document.createElement("script"); s.src = f + "?v=31"; s.async = false; document.body.append(s); }); })
   .catch(() => { document.getElementById("pocet").textContent = "Nejde se připojit, zkus to za chvíli."; });
 if ("serviceWorker" in navigator) addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(() => 0));
 </script>

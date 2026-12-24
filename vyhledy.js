@@ -2,9 +2,12 @@ let API = window.API_URL || "";
 /* server může za běhu změnit adresu: při výpadku se appka zeptá na novou a zkusí to ještě jednou */
 let apiT = 0;
 async function novaAdresa(){ if (!window.API_URL || Date.now() - apiT < 5000) return false; apiT = Date.now();
-  try { const j = await (await fetch("adresa.json?" + Date.now(), {cache:"no-store"})).json(); if (/^https:\/\/[a-z0-9.-]+$/.test(j.server) && j.server !== API){ API = j.server; return true; } } catch (e) {} return false; }
-async function api(p, o){ let r; try { r = await fetch(API + p, o); } catch (e) { if (navigator.onLine && await novaAdresa()) return fetch(API + p, o); throw e; }
+  try { const j = await (await fetch((window.ADRESA_URL || "adresa.json") + "?" + Date.now(), {cache:"no-store"})).json(); if (/^https:\/\/[a-z0-9.-]+$/.test(j.server) && j.server !== API){ API = j.server; if (window.NATIV) NATIV.adresa(API); return true; } } catch (e) {} return false; }
+/* aplikace v telefonu (window.NATIV, ~/projects/pojdven-app) drží místa a jídla ve svých souborech, web je má v servis workeru */
+const api = (p, o) => window.NATIV && !o && /^\/api\/(mista|vyhledy|jidlo)$/.test(p) ? NATIV.data(p, () => apiS(p)) : apiS(p, o);
+async function apiS(p, o){ let r; try { r = await fetch(API + p, o); } catch (e) { if (navigator.onLine && await novaAdresa()) return fetch(API + p, o); throw e; }
   if (r.status > 501 && r.status !== 503 && await novaAdresa()) return fetch(API + p, o); return r; }
+const fo = p => window.NATIV ? NATIV.sklad.foto(p) : API + p;
 /* starší část: výhledy, přidávání, porovnávání, žebříček */
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -26,7 +29,7 @@ function detail(id){
   const v = DATA.vyhledy.find(x => x.id === id); if (!v) return;
   const hv = v.hodnoceni ? "★".repeat(v.hodnoceni) + "☆".repeat(5 - v.hodnoceni) : "";
   $("#sheet-in").innerHTML = `
-    <div class="hor">${ZAVRI}</div><div class="hero"><img class="hl" src="${API}/foto/${v.foto}" alt=""></div>
+    <div class="hor">${ZAVRI}</div><div class="hero"><img class="hl" src="${fo("/foto/" + v.foto)}" alt=""></div>
     <div class="tel">
       <div><h2>${esc(v.nazev)}</h2>
         <div class="pozn">${[hv && `<span style="color:var(--okr)">${hv}</span>`, v.obdobi, v.porizeno && new Date(v.porizeno).toLocaleDateString("cs-CZ")].filter(Boolean).join(" · ")}</div></div>
@@ -108,7 +111,7 @@ async function dvojice(){
   const d = $("#duel"); let j; try { const r = await api("/api/dvojice"); if (!r.ok) throw 0; j = await r.json(); } catch (e) { d.innerHTML = `<div class="prazdne">Výhledy se nepodařilo načíst. Zkus to klepnutím na Nevím, další dvojice.</div>`; return; }
   if (j.dvojice.length < 2){ d.innerHTML = `<div class="prazdne">K porovnávání jsou potřeba aspoň dva výhledy.</div>`; return; }
   d.innerHTML = j.dvojice.map((v, i) => `<button data-v="${v.id}" data-l="${j.dvojice[1 - i].id}">
-    <img src="${API}/foto/${v.foto}" alt=""><span class="cap">${esc(v.nazev)}${v.obdobi ? " · " + v.obdobi : ""}</span></button>`).join("");
+    <img src="${fo("/foto/" + v.foto)}" alt=""><span class="cap">${esc(v.nazev)}${v.obdobi ? " · " + v.obdobi : ""}</span></button>`).join("");
 }
 $("#duel").onclick = async e => { const b = e.target.closest("button"); if (!b) return;
   b.style.outline = "4px solid var(--louka)";
@@ -123,7 +126,7 @@ function zebricek(){
   $("#obdobi").innerHTML = ob.map(o => `<button class="chip ${o === filtr ? "on" : ""}" data-o="${o}">${o}</button>`).join("");
   const r = DATA.vyhledy.filter(v => filtr === "vše" || v.obdobi === filtr).sort((a, b) => b.elo - a.elo);
   $("#zeb").innerHTML = r.length ? r.map((v, i) => `<li onclick="detail('${v.id}')"><span class="por">${i + 1}</span>
-    <img src="${API}/foto/${v.nahled}" alt="" loading="lazy"><div><b>${esc(v.nazev)}</b>
+    <img src="${fo("/foto/" + v.nahled)}" alt="" loading="lazy"><div><b>${esc(v.nazev)}</b>
     <div class="m">${v.zapasy} porovnání${v.obdobi ? " · " + v.obdobi : ""}</div></div></li>`).join("")
     : `<div class="prazdne">Zatím tu nic není.</div>`;
 }
