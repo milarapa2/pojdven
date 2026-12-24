@@ -13,8 +13,8 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600..800&family=Figtree:wght@400;500;600;700&display=swap">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet.markercluster/1.5.3/MarkerCluster.min.css">
-<link rel="stylesheet" href="styl.css?v=41">
-<link rel="preload" as="script" href="vyhledy.js?v=41"><link rel="preload" as="script" href="app.js?v=41">
+<link rel="stylesheet" href="styl.css?v=42">
+<link rel="preload" as="script" href="vyhledy.js?v=42"><link rel="preload" as="script" href="app.js?v=42">
 </head>
 <body>
 <main>
@@ -63,7 +63,7 @@
     <div id="prip" hidden></div>
     <ol class="zast" id="zast"></ol>
     <div class="dve"><button class="btn sek" id="jiny"><i data-i="znovu"></i>Jiný návrh</button><button class="btn sek" id="tajny-v"><i data-i="obalka"></i>Tajný výlet</button></div>
-    <p class="pozn">Časy jsou odhad. Místa v okolí jsou z OpenStreetMap, otevírací dobu si před cestou ověř. Data © přispěvatelé OpenStreetMap, část textů Wikipedie (CC BY-SA).</p>
+    <p class="pozn">Časy jsou odhad. Místa v okolí jsou z OpenStreetMap, otevírací dobu si před cestou ověřte. Data © přispěvatelé OpenStreetMap, část textů Wikipedie (CC BY-SA).</p>
     <div class="pata"><a class="btn smer" id="mapy" target="_blank" rel="noopener"><i data-i="navigace"></i>Mapy.com</a><button type="button" class="btn sek" id="vyraz"><i data-i="mapa"></i>Vyrazit</button></div>
   </div>
 </div></section>
@@ -118,7 +118,7 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet.markercluster/1.5.3/leaflet.markercluster.min.js"></script>
 <script>
-fetch("adresa.json?" + Date.now()).then(r => r.json()).then(j => { window.API_URL = j.server; window.PREDEM = fetch(j.server + "/api/mista").catch(() => null); ["vyhledy.js","app.js"].forEach(f => { const s = document.createElement("script"); s.src = f + "?v=41"; s.async = false; document.body.append(s); }); })
+fetch("adresa.json?" + Date.now()).then(r => r.json()).then(j => { window.API_URL = j.server; window.PREDEM = fetch(j.server + "/api/mista").catch(() => null); ["vyhledy.js","app.js"].forEach(f => { const s = document.createElement("script"); s.src = f + "?v=42"; s.async = false; document.body.append(s); }); })
   .catch(() => { document.getElementById("pocet").textContent = "Nejde se připojit, zkus to za chvíli."; });
 if ("serviceWorker" in navigator) addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(() => 0));
 </script>
