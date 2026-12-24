@@ -13,8 +13,8 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600..800&family=Figtree:wght@400;500;600;700&display=swap">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet.markercluster/1.5.3/MarkerCluster.min.css">
-<link rel="stylesheet" href="styl.css?v=27">
-<link rel="preload" as="script" href="vyhledy.js?v=27"><link rel="preload" as="script" href="app.js?v=27">
+<link rel="stylesheet" href="styl.css?v=28">
+<link rel="preload" as="script" href="vyhledy.js?v=28"><link rel="preload" as="script" href="app.js?v=28">
 </head>
 <body>
 <main>
@@ -34,11 +34,12 @@
   <div class="shrn" id="v-shrn" hidden><p></p><button class="btn txt" id="v-uprav"><i data-i="upravit"></i>Upravit</button></div>
   <div class="wrap" id="v-zadani">
     <form id="p-form" class="pole"><label class="t" for="p-txt">Napiš, co chceš</label><textarea id="p-txt" rows="3" maxlength="300" enterkeyhint="go" placeholder="Chci klidnou lavičku, kde si budu hodinu číst, a pak dobrý smažák"></textarea><div class="pole-d"><button type="button" class="kul" id="p-mic" aria-label="Říct to nahlas" hidden><i data-i="mikrofon"></i></button><button class="btn" id="p-ok">Naplánovat</button></div></form>
-    <div class="pas prol" id="p-pr"><button type="button" class="chip">Klidná lavička na hodinu čtení a pak smažák</button><button type="button" class="chip">Zítra s dětmi za zvířaty, autem na půl dne</button><button type="button" class="chip">Pěšky dvě hodiny a zmrzlina</button></div>
+    <div class="pas prol" id="p-pr"><button type="button" class="chip">Klidná lavička na hodinu čtení a pak smažák</button><button type="button" class="chip">Zítra s dětmi za zvířaty, autem na půl dne</button><button type="button" class="chip">S teenagery někam, kde nás bude bavit skála nebo voda</button><button type="button" class="chip">Pěšky dvě hodiny a zmrzlina</button></div>
     <div class="kotva" id="kotva" hidden></div>
     <div class="pole" id="rychle"><h2 class="t" id="rychle-h">Nebo vyberu za tebe</h2><p id="nast-t"></p><button class="btn sek" id="sestav">Sestavit výlet</button><button class="btn txt" id="nast-b" aria-expanded="false" aria-controls="nast"><i data-i="upravit"></i>Změnit nastavení</button></div>
     <div class="wrap" id="nast" hidden>
     <div><label class="t" for="odkud">Odkud vyrážíte</label><select id="odkud"></select><p class="pozn" id="odkud-t"></p></div>
+    <div><span class="t0">Kdo jde</span><div class="kdo2" id="kdoj" role="group" aria-label="Kdo jde"></div><p class="pozn" id="kdoj-t" style="margin-top:8px"></p></div>
     <div class="seg" id="jak" role="group" aria-label="Autem nebo pěšky"></div>
     <div><span class="t0">Kdy</span><div class="dny" id="dny"></div><p class="pozn" id="dny-t" style="margin-top:10px"></p><p class="pozn" id="dny-z"></p></div>
     <div><span class="t0">Kolik máte času</span><div class="seg" id="hodiny"></div></div>
@@ -116,7 +117,7 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet.markercluster/1.5.3/leaflet.markercluster.min.js"></script>
 <script>
-fetch("adresa.json?" + Date.now()).then(r => r.json()).then(j => { window.API_URL = j.server; window.PREDEM = fetch(j.server + "/api/mista").catch(() => null); ["vyhledy.js","app.js"].forEach(f => { const s = document.createElement("script"); s.src = f + "?v=27"; s.async = false; document.body.append(s); }); })
+fetch("adresa.json?" + Date.now()).then(r => r.json()).then(j => { window.API_URL = j.server; window.PREDEM = fetch(j.server + "/api/mista").catch(() => null); ["vyhledy.js","app.js"].forEach(f => { const s = document.createElement("script"); s.src = f + "?v=28"; s.async = false; document.body.append(s); }); })
   .catch(() => { document.getElementById("pocet").textContent = "Nejde se připojit, zkus to za chvíli."; });
 if ("serviceWorker" in navigator) addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(() => 0));
 </script>
