@@ -234,3 +234,10 @@ textarea{min-height:92px;resize:vertical}
 .blb-d{display:grid;grid-template-columns:44px 1fr;gap:12px;align-items:center;width:100%;border:0;background:#fbe4f0;border-radius:var(--r2);padding:12px 14px;text-align:left;min-height:64px}.blb-d .ui{width:30px;height:30px;color:#c2347f;justify-self:center}.blb-d small{display:block;color:#8f1d5a;font-size:13px;font-weight:600}.blb-d b{font-size:16px;line-height:1.25}
 .varuj.nove{background:#f1e8f6;color:#4b2560}
 .kdo4{display:grid;grid-template-columns:repeat(4,auto);gap:6px}.kdo4 .chip{padding:0 6px;font-size:14px}
+/* v29: jídlo podle jídel */
+.por{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--les);color:#fff;font:700 14px var(--nad);flex:none}.por.vel{width:40px;height:40px;font-size:19px}
+.zna.oc{color:#6b4a00}.zna.oc .ui{color:#a87500}
+.info button .por,.info .por{display:grid;width:26px;height:26px;margin:0 -2px;color:#fff;font-size:14px;line-height:1}.info .oc-r{display:grid}.info .oc-r .ui{color:#a87500}.oc-b{padding:0 16px 14px 56px;display:grid;gap:6px;margin-top:-4px}.oc-r{display:grid;grid-template-columns:16px 1fr;gap:8px;font-size:14px;line-height:1.35;color:var(--ink2)}.oc-r .ui{width:16px;height:16px;margin-top:2px}.oc-r a{color:var(--les);text-decoration:underline}
+#pocet .mini{min-height:28px;padding:4px;vertical-align:middle;margin:-6px -4px -6px 0}
+.rad .m+.m{margin-top:-2px}
+.m i{font-style:normal}.karta .m .dal{min-width:0}.karta .m .dal i{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
