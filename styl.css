@@ -93,7 +93,7 @@ span.chip{min-height:34px}
 .btn:disabled{--p:#e1e7e2;--h:#cdd6cf;--t:var(--ink2);cursor:default}.btn:disabled:active{transform:none;box-shadow:0 4px 0 var(--h)}
 .karta:active,.tema:active{transform:scale(.98)}
 @media(hover:hover){.btn:not(.sek):not(.txt):not(.smer):not(:disabled):hover{--p:#1d5946}.btn.smer:not(:disabled):hover{--p:#d84a1c}.btn.sek:hover{--p:#f6faf7}.btn.txt:hover{--p:var(--les2)}}
-.radek{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.dve{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.radek{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.dve{display:grid;grid-template-columns:1fr 1fr;gap:10px}.dve>.btn{padding:0 10px}
 .seg{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;background:#dde5df;border-radius:16px;padding:4px 4px 7px;box-shadow:inset 0 2px 3px #15231c1f}
 .seg button{border:0;background:none;border-radius:12px;min-height:44px;font-weight:600;color:var(--ink2);display:flex;align-items:center;justify-content:center;gap:8px;padding:0 10px;white-space:nowrap}.seg .on{background:#fff;color:var(--les);box-shadow:0 3px 0 #b9c6be}
 .prep{border:0;border-radius:16px;min-height:52px;background:var(--karta);box-shadow:inset 0 0 0 2px var(--hr),0 4px 0 var(--hr);transition:transform .18s var(--pruz);font-weight:700;display:flex;align-items:center;justify-content:center;gap:8px;padding:0 10px}
