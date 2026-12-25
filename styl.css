@@ -108,7 +108,7 @@ select{appearance:none;font-weight:600;padding-right:42px;background:#fff url("d
 textarea{min-height:92px;resize:vertical}
 .foto-volba{border:2px dashed var(--hr);border-radius:var(--r1);min-height:120px;display:grid;place-items:center;text-align:center;color:var(--les);font-weight:600;background:#fff;overflow:hidden;position:relative}.foto-volba .ui{margin:0 auto 6px;width:26px;height:26px}.foto-volba img{width:100%;display:block}.foto-volba input{position:absolute;inset:0;opacity:0}#sheet .foto-volba{min-height:84px}
 .varuj{background:#fff3d1;border-radius:var(--r1);padding:12px 14px;font-size:15px}
-.ok{color:var(--zelena);font-weight:600}.chyba{color:var(--cervena);font-weight:600}.chyba:empty,.pozn:empty{display:none}
+.ok{color:var(--zelena);font-weight:600}.chyba{color:var(--cervena);font-weight:600}.chyba:empty,.pozn:empty,.klidv:empty{display:none}.klidv{color:var(--ink2);font-size:15px;line-height:1.45}
 
 /* vysouvací panel */
 .sheet{position:fixed;inset:0;z-index:2000;background:#0c1712a6;display:none;align-items:flex-end;justify-content:center}.sheet.on{display:flex}
